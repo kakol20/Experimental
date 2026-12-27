@@ -1,31 +1,81 @@
-@font-face {
-	font-family: 'Open Sans';
-	src: url('opensans-regular-webfont.woff2') format('woff2'), url('opensans-regular-webfont.woff') format('woff');
-	font-weight: normal;
-	font-style: normal;
+:root {
+	color-scheme: dark;
+
+	/* --light: #FFE4AF; */
+	/* --light: #0A2407; */
+	/* --dark: color-mix(in oklab, black, var(--light) 10%); */
+
+	--base: #0A2407;
+
+	--light: #BEC6BD;
+	--dark: color-mix(in oklab, black, var(--base) 40%);
+
+	/* For Debugging */
+	/* --light: white; */
+	/* --dark: black; */
+	/* --background2: color-mix(in oklab, var(--ref1), var(--ref2) 100%); */
+
+	--ref1: light-dark(var(--light), var(--dark));
+	--ref2: light-dark(var(--dark), var(--light));
+
+	--background: color-mix(in oklab, var(--ref1), var(--ref2) 13.314%);
+	--foreground: color-mix(in oklab, var(--ref1), var(--ref2) 86.686%);
+
+	--background2: color-mix(in oklab, var(--ref1), var(--ref2) 9.985%);
+
+	--backgroundFinal: linear-gradient(in oklab, var(--background), var(--background2));
+	/* --backgroundFinal: var(--background); */
+}
+
+html {
+	min-height: 100%;
+}
+
+.dm-mono-regular {
+  font-family: "DM Mono", monospace;
+  font-weight: 400;
+  font-style: normal;
 }
 
 body {
-	font-family: 'Open Sans';
+	font-family: 'DM Mono';
+	font-size: 14px;
+	padding: 10px;
 
-	padding: 15px;
-	/* line-height: 1.75; */
-
-	background-color: color-mix(in oklab, Canvas, CanvasText 2.5%);
-	color: color-mix(in oklab, CanvasText, Canvas 15%);
-	color-scheme: light dark;
+	color: var(--ref2);
+	background: var(--backgroundFinal);
+	background-repeat: no-repeat;
 }
 
-textarea {
-	width: 95%;
+header {
+	display: flex;
+	gap: 2.5px 5px;
+	align-items: flex-end;
+	flex-wrap: wrap;
+}
+
+label {
+  position: relative;
+  /* left: 5px; */
+
+  display: inline-block;
+  vertical-align: middle;
+}
+
+input {
+	vertical-align: middle;
+}
+
+hr {
+  border: 1.5px solid var(--ref2);
+  width: calc(100% + 20px);
+  padding: none;
+  position: relative;
+  left: -10px;
+  border-collapse: collapse;
 }
 
 form {
 	font-weight: bold;
-	line-height: 1.75;
+	line-height: 1.9;
 }
-
-/* form span {
-	text-decoration-line: underline;
-	text-decoration-style: dotted;
-} */
