@@ -1,34 +1,34 @@
 :root {
-	color-scheme: dark;
+  color-scheme: dark;
 
-	/* --light: #FFE4AF; */
-	/* --light: #0A2407; */
-	/* --dark: color-mix(in oklab, black, var(--light) 10%); */
+  /* --light: #FFE4AF; */
+  /* --light: #0A2407; */
+  /* --dark: color-mix(in oklab, black, var(--light) 10%); */
 
-	--base: #0A2407;
+  --base: #0A2407;
 
-	--light: #BEC6BD;
-	--dark: color-mix(in oklab, black, var(--base) 40%);
+  --light: #BEC6BD;
+  --dark: color-mix(in oklab, black, var(--base) 40%);
 
-	/* For Debugging */
-	/* --light: white; */
-	/* --dark: black; */
-	/* --background2: color-mix(in oklab, var(--ref1), var(--ref2) 100%); */
+  /* For Debugging */
+  /* --light: white; */
+  /* --dark: black; */
+  /* --background2: color-mix(in oklab, var(--ref1), var(--ref2) 100%); */
 
-	--ref1: light-dark(var(--light), var(--dark));
-	--ref2: light-dark(var(--dark), var(--light));
+  --ref1: light-dark(var(--light), var(--dark));
+  --ref2: light-dark(var(--dark), var(--light));
 
-	--background: color-mix(in oklab, var(--ref1), var(--ref2) 13.314%);
-	--foreground: color-mix(in oklab, var(--ref1), var(--ref2) 86.686%);
+  --background: color-mix(in oklab, var(--ref1), var(--ref2) 13.314%);
+  --foreground: color-mix(in oklab, var(--ref1), var(--ref2) 86.686%);
 
-	--background2: color-mix(in oklab, var(--ref1), var(--ref2) 9.985%);
+  --background2: color-mix(in oklab, var(--ref1), var(--ref2) 9.985%);
 
-	--backgroundFinal: linear-gradient(in oklab, var(--background), var(--background2));
-	/* --backgroundFinal: var(--background); */
+  --backgroundFinal: linear-gradient(in oklab, var(--background), var(--background2));
+  /* --backgroundFinal: var(--background); */
 }
 
 html {
-	min-height: 100%;
+  min-height: 100%;
 }
 
 .dm-mono-regular {
@@ -38,20 +38,20 @@ html {
 }
 
 body {
-	font-family: 'DM Mono';
-	font-size: 14px;
-	padding: 10px;
+  font-family: 'DM Mono';
+  font-size: 14px;
+  padding: 10px;
 
-	color: var(--ref2);
-	background: var(--backgroundFinal);
-	background-repeat: no-repeat;
+  color: var(--ref2);
+  background: var(--backgroundFinal);
+  background-repeat: no-repeat;
 }
 
 header {
-	display: flex;
-	gap: 2.5px 5px;
-	align-items: flex-end;
-	flex-wrap: wrap;
+  display: flex;
+  gap: 2.5px 5px;
+  align-items: flex-end;
+  flex-wrap: wrap;
 }
 
 label {
@@ -63,7 +63,7 @@ label {
 }
 
 input {
-	vertical-align: middle;
+  vertical-align: middle;
 }
 
 hr {
@@ -76,6 +76,6 @@ hr {
 }
 
 form {
-	font-weight: bold;
-	line-height: 1.9;
+  font-weight: bold;
+  line-height: 1.9;
 }
