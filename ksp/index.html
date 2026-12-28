@@ -85,11 +85,17 @@
       <select id="targetOPType" onchange="targetOrbitalPeriod.updateType()">
         <option value="circular">Circular</option>
         <option value="elliptical">Elliptical</option>
+        <option value="eccentricity">Eccentricity</option>
       </select><br>
 
       <div id="targetOPTypeOptions" hidden>
         <label for="targetOPOption">Altitude: </label>
         <input type="number" step="any" id="targetOPOption">
+      </div>
+
+      <div id="targetOPTypeEcc" hidden>
+        <label for="targetOPEcc">Eccentricity: </label>
+        <input type="number" step="any" id="targetOPEcc" min="0" max="1" value="0">
       </div>
 
       <input type="submit" value="Target Orbital Period">

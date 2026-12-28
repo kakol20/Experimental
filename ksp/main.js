@@ -96,6 +96,11 @@ const tools = (function () {
     circularFromSMA: function (sma) {
       return sma - tools.getBody().radius;
     },
+    eccentricFromSMA: function (sma, eccentricity) {
+      const apoapsis = sma * (eccentricity + 1);
+      const periapsis = (-1 * sma) * (eccentricity - 1);
+      return { ap: apoapsis - tools.getBody().radius, pe: periapsis - tools.getBody().radius };
+    },
 
     cleanPeriod: function (period) {
       let accumulated = period;
