@@ -7,8 +7,14 @@ const targetOrbitalPeriod = (function () {
       switch (type) {
         case "elliptical":
           $("#targetOPTypeOptions").show();
+          $("#targetOPTypeEcc").hide();
           break;
         case "circular":
+          $("#targetOPTypeOptions").hide();
+          $("#targetOPTypeEcc").hide();
+          break;
+        case "eccentricity":
+          $("#targetOPTypeEcc").show();
           $("#targetOPTypeOptions").hide();
           break;
       }
@@ -29,6 +35,7 @@ const targetOrbitalPeriod = (function () {
 
       let apoapsis = 0;
       let periapsis = 0;
+      let eccentricity = 0;
       switch (type) {
         case "circular":
           apoapsis = tools.circularFromSMA(sma);
@@ -37,6 +44,11 @@ const targetOrbitalPeriod = (function () {
         case "elliptical":
           apoapsis = $("#targetOPOption").val() * 1 || 0;
           periapsis = tools.ellipticalFromSMA(sma, apoapsis);
+          break;
+        case "eccentricity":
+          eccentricity = $("#targetOPEcc").val() * 1 || 0;
+          apoapsis = tools.eccentricFromSMA(sma, eccentricity).ap;
+          periapsis = tools.eccentricFromSMA(sma, eccentricity).pe;
           break;
       };
 
