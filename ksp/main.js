@@ -137,7 +137,7 @@ const tools = (function () {
     },
 
     cleanNumber: function (number) {
-      return number.toLocaleString('en-UK', { style: 'decimal', maximumFractionDigits: 4 });
+      return number.toLocaleString('en-UK', { style: 'decimal', maximumFractionDigits: 6 });
     },
 
     // https://en.wikipedia.org/wiki/Orbital_speed
