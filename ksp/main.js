@@ -131,13 +131,13 @@ const tools = (function () {
       }
       output += hours + 'h, ';
       output += String(minutes) + 'm, ';
-      output += Decimal(seconds).toDecimalPlaces(6) + 's';
+      output += Decimal(seconds).toDecimalPlaces(8) + 's';
 
       return output;
     },
 
     cleanNumber: function (number) {
-      return number.toLocaleString('en-UK', { style: 'decimal', maximumFractionDigits: 6 });
+      return number.toLocaleString('en-UK', { style: 'decimal', maximumFractionDigits: 8 });
     },
 
     // https://en.wikipedia.org/wiki/Orbital_speed
