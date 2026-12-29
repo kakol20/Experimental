@@ -1,5 +1,6 @@
 ﻿class Body {
   constructor(sgp, sgpPow, radius, rotPeriod, soi) {
+    // In km³/s² — parameter is in m³/s²
     this.sgp = sgp * Math.pow(10, sgpPow - 9);
 
     this.radius = radius; // in km
@@ -23,7 +24,7 @@
       const sgpM = sgp * Math.pow(10, sgpPow);
       this.bodyInfo += 'Standard Gravitational Parameter: ' + tools.cleanNumber(sgpM) + ' m<sup>3</sup>/s<sup>-2</sup><br>';
     } else {
-      this.bodyInfo += 'Standard Gravitational Parameter: ' + tools.cleanNumber(this.sgp) + ' km<sup>3</sup>/s<sup>-2</sup><br>';
+      this.bodyInfo += 'Standard Gravitational Parameter: ' + tools.cleanNumber(this.sgp) + ' km<sup>3</sup>/s<sup>2</sup><br>';
     }
 
     this.bodyInfo += 'Sidereal Rotational Period: ' + span + '<br>';
@@ -67,6 +68,10 @@ const tools = (function () {
       this.updateBody();
 
       console.log('tools.bodies', this.bodies);
+    },
+
+    updateTest: function() {
+      console.log('Test');
     },
 
     getBody: function () {
