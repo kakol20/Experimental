@@ -71,6 +71,11 @@ const resonant = (function () {
       const targetSMA = tools.targetOrbitalPeriod(targetPeriod);
 
       let apoapsis = diveOrbit ? inputApoapsis : inputPeriapsis;
+
+      const deltaV = Math.abs(tools.velocityElliptical(targetSMA, apoapsis) -
+        tools.velocityElliptical(semiMajorAxis, apoapsis)
+      );
+
       let periapsis = tools.ellipticalFromSMA(targetSMA, apoapsis);
 
       let max = Math.max(periapsis, apoapsis);
@@ -79,10 +84,6 @@ const resonant = (function () {
 
       console.log("Apoapsis: " + apoapsis);
       console.log("Periapsis: " + periapsis);
-
-      const deltaV = Math.abs(tools.velocityElliptical(targetSMA, inputApoapsis) -
-        tools.velocityElliptical(semiMajorAxis, inputApoapsis)
-      );
 
       console.log("Delta V: " + deltaV);
 
